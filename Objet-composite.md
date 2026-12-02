@@ -11,8 +11,6 @@
 - [4. Structure générique / UML](#4-structure-générique--uml)
 - [5. Où l'appliquer](#5-où-lappliquer)
 - [6. Exemple précis d'implémentation](#6-exemple-précis-dimplémentation)
-  - [6.1 Pseudo-code](#61-pseudo-code)
-  - [6.2 Implémentation en Java](#62-implémentation-en-java)
 - [7. Avantages et inconvénients](#7-avantages-et-inconvénients)
 - [8. Sources](#8-sources)
 
@@ -48,7 +46,8 @@ Le modèle des objets composites est appliqué si :
 - Quand on veut déléguer tout le travail aux enfants  
 - Quand on gère de la même façon la Leaf et le Composite
 
-## 6. Exemple précis d'implémentation : Implémentation en Java
+## 6. Exemple précis d'implémentation 
+### Implémentation en Java
 
 ```
 public interface Component {  
