@@ -10,8 +10,7 @@
 - [3. Solution](#3-solution)
 - [4. Structure générique / UML](#4-structure-générique--uml)
 - [5. Où l'appliquer](#5-où-lappliquer)
-- [6. Exemple précis d'implémentation](#6-exemple-précis-dimplémentation)
-  - [6.1 Implémentation en Java](#61-implémentation-en-java)
+- [6. Exemple précis d'implémentation en Java](#6-exemple-précis-dimplémentation)
 - [7. Avantages et inconvénients](#7-avantages-et-inconvénients)
 - [8. Sources](#8-sources)
 
@@ -98,11 +97,11 @@ Le modèle Stratégie est à appliquer si:
 
 [Retour à la table des matières](#table-des-matières)
 
-## 6. Exemple précis d'implémentation : Implémentation en Java
+## 6. Exemple précis d'implémentation 
+### Implémentation en Java
 
 Voici un exemple d’implémentation du modèle Stratégie en Java. Le programme permet de prendre en entrée deux nombres binaires et d’effectuer différentes opérations, ces 3 paramètres donnés par l’utilisateur à travers l’entrée standard.
 En Java, La stratégie mère est représentée par une interface qui est implementée par les classes filles, le contexte stocke dans un champ de type Stratégie la stratégie concrète saisie par l’utilisateur.
-
 
 ```java
 interface Strategie{
@@ -112,13 +111,11 @@ interface Strategie{
 
 public class StrategieConcreteOR implements Strategie{
 
-
    @Override
    public String execute(String a, String b) {
        if(a.length() != b.length()) System.err.println("Les paramètres doivent être de même taille");
        if(!a.matches("^[01]+")) System.err.println("Le paramètre 'a' doit contenir uniquement des 0 et des 1");
        if(!b.matches("^[01]+")) System.err.println("Le paramètre 'b' doit contenir uniquement des 0 et des 1");
-
 
        StringBuilder res = new StringBuilder();
        for (int i =0; i<a.length(); i++){
@@ -132,13 +129,11 @@ public class StrategieConcreteOR implements Strategie{
 
 public class StrategieConcreteAND implements Strategie{
 
-
    @Override
    public String execute(String a, String b) {
        if(a.length() != b.length()) System.err.println("Les paramètres doivent être de même taille");
        if(!a.matches("^[01]+")) System.err.println("Le paramètre 'a' doit contenir uniquement des 0 et des 1");
        if(!b.matches("^[01]+")) System.err.println("Le paramètre 'b' doit contenir uniquement des 0 et des 1");
-
 
        StringBuilder res = new StringBuilder();
        for (int i =0; i<a.length(); i++){
@@ -152,13 +147,11 @@ public class StrategieConcreteAND implements Strategie{
 
 public class StrategieConcreteXOR implements Strategie{
 
-
    @Override
    public String execute(String a, String b) {
        if(a.length() != b.length()) System.err.println("Les paramètres doivent être de même taille");
        if(!a.matches("^[01]+")) System.err.println("Le paramètre 'a' doit contenir uniquement des 0 et des 1");
        if(!b.matches("^[01]+")) System.err.println("Le paramètre 'b' doit contenir uniquement des 0 et des 1");
-
 
        StringBuilder res = new StringBuilder();
        for (int i =0; i<a.length(); i++){
@@ -174,11 +167,9 @@ public class StrategieConcreteXOR implements Strategie{
 public class Contexte {
    private Strategie strategie;
 
-
    void setStrategie(Strategie strategie){
        this.strategie = strategie;
    }
-
 
    String executerStrategie(String a, String b){
        return strategie.execute(a,b);
@@ -188,26 +179,20 @@ public class Contexte {
 
 import java.util.Scanner;
 
-
 public class Main {
    public static void main(String[] args){
        Contexte contexte = new Contexte();
 
-
        Scanner scanner = new Scanner(System.in);
-
 
        System.out.println("Saisissez a: ");
        String a = scanner.next();
 
-
        System.out.println("Saisissez b: ");
        String b = scanner.next();
 
-
        System.out.println("Saisissez l'action (OR/AND/XOR): ");
        String action = scanner.next();
-
 
        switch (action){
            case "OR": contexte.setStrategie(new StrategieConcreteOR()); break;
@@ -215,7 +200,6 @@ public class Main {
            case "XOR": contexte.setStrategie(new StrategieConcreteXOR()); break;
            default: System.err.println("Action inconnue"); break;
        }
-
 
        System.out.println(contexte.executerStrategie(a,b));
    }
