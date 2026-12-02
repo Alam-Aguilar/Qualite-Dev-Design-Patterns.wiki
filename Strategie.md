@@ -52,25 +52,40 @@ Le programme original est lui appelé ‘contexte’, il doit pouvoir stocker un
 
 ## 4. Structure générique / UML
 
-### Diagramme de classes
+- Le contexte conserve une référence vers l’une des stratégies concrètes et communique avec cet objet uniquement par l’intermédiaire de l’interface de stratégie.
+- L’interface de **stratégie** est commune à toutes les stratégies concrètes. Elle déclare une méthode que le contexte utilise pour exécuter une stratégie.
+- Les **stratégies concrètes** implémentent différentes variantes d’un algorithme utilisé par le contexte.
+- Le **contexte** appelle la méthode d’exécution sur l’objet de stratégie associé chaque fois qu’il doit exécuter l’algorithme. Le contexte ignore quel type de stratégie il utilise, ainsi que la manière dont l’algorithme est exécuté.
+- Le **client** crée un objet de stratégie spécifique et le transmet au contexte. Le contexte propose une méthode de définition (« setter ») qui permet aux clients de remplacer la stratégie associée au contexte, et ce, au moment de l’exécution. 
 
-<!-- Remplacer le chemin par celui de l'image UML -->
+### Exemple de diagramme de classes UML:
+
+<img width="659" height="543" alt="image" src="https://github.com/user-attachments/assets/145f7b1f-fa0a-40cb-b99a-4c96c5a3b373" />
 
 ![Diagramme de classes du patron Stratégie](images/strategie-class-diagram.png)
 
-### Diagramme de séquence
+### Exemple diagramme de séquence pour les mêmes classes :
+<img width="669" height="564" alt="image" src="https://github.com/user-attachments/assets/dff6a4ca-2abd-4929-88d7-d015d5a38c80" />
+
 
 ![Diagramme de séquence du patron Stratégie](images/strategie-sequence-diagram.png)
 
-### Rôle des différents éléments
+### Exemple de diagramme de classes UML:
+<img width="513" height="384" alt="image" src="https://github.com/user-attachments/assets/d3bfdd1d-93b2-4394-a786-8f8cc0cf736e" />
 
-| Élément | Rôle |
-|---|---|
-| Client | Sélectionne et fournit une stratégie au contexte. |
-| Context | Conserve une référence vers une stratégie et délègue l'exécution. |
-| Strategy | Définit l'interface commune aux différents algorithmes. |
-| ConcreteStrategyA | Première implémentation de l'algorithme. |
-| ConcreteStrategyB | Deuxième implémentation de l'algorithme. |
+
+### Exemple diagramme de séquence pour les mêmes classes :
+<img width="549" height="428" alt="image" src="https://github.com/user-attachments/assets/93693da7-d655-4cd4-be97-7026964e8e7a" />
+
+
+### Rôle des différents éléments dans les exemples classiques dans l’exposition du problème :
+
+| **Élément UML**          | **Application de navigation**                                       | **Modèles de voitures**                                                                     |
+|--------------------------|---------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| **Client**               | Utilisateur de l'application                                        | Code utilisant les différents modèles de voitures                                          |
+| **Context**              | Classe principale de navigation                                     | Classe `Car`                                                                                |
+| **Strategy (interface)** | Interface commune des algorithmes de calcul d'itinéraires           | Interface définissant `accelerate()` et `brake()`                                           |
+| **ConcreteStrategies**   | Algorithmes de calcul : voiture, marche, vélo, transports en commun | Différentes implémentations des comportements d'accélération et de freinage selon le modèle |
 
 [Retour à la table des matières](#table-des-matières)
 
