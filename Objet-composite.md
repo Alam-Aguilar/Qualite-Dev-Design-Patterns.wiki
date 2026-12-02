@@ -48,6 +48,7 @@ Le modèle des objets composites est appliqué si :
 
 ## 6. Exemple précis d’implémentation en pseudo-code et/ou Java sur le modèle: Objet Composite
 
+```
 public interface Component {  
     int getFichier();  
     void afficher(String indentation);  
@@ -134,6 +135,7 @@ public class Main {
         System.out.println("Nombre total de fichiers : " \+ racine.getFichier());  
     }  
 }
+```
 
 ## 7. Avantages et Inconvénients 
 
