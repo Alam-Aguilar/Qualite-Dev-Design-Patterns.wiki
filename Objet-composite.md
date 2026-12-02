@@ -61,8 +61,8 @@ public class Leaf implements Component {
     private int nbfichier;
 
     public Leaf(String nom, int nbfichier) {  
-        this.nbfichier \= nbfichier;  
-        this.nom \= nom;  
+        this.nbfichier = nbfichier;  
+        this.nom = nom;  
     }
 
     @Override  
@@ -72,7 +72,7 @@ public class Leaf implements Component {
 
     @Override  
     public void afficher(String indentation) {  
-        System.out.println(indentation \+ nom \+ " : nombre de fichier : " \+ nbfichier);  
+        System.out.println(indentation + nom + " : nombre de fichier : " + nbfichier);  
     }  
 }
 
@@ -81,60 +81,60 @@ import java.util.List;
 
 public class Composite implements Component {  
     private String nom;  
-    private List\<Component\> enfants \= new ArrayList\<\>();
+    private List<Component> enfants = new ArrayList<>();
 
     public void ajouter(Component c) { enfants.add(c); }  
     public void retirer(Component c) { enfants.remove(c); }
 
      public Composite(String nom) {  
-        this.nom \= nom;  
+        this.nom = nom;  
     }
 
     @Override  
     public int getFichier() {  
-        int nbfichier \= 0;  
+        int nbfichier = 0;  
         for (Component c : enfants) {  
-            nbfichier \+= c.getFichier(); // fichier ou dossier (on ne sais pas lequel)  
+            nbfichier += c.getFichier(); // fichier ou dossier (on ne sais pas lequel)  
         }  
         return nbfichier;  
     }
 
     @Override  
     public void afficher(String indentation) {  
-        System.out.println(indentation \+ "Dossier : " \+ nom \+ "(total : " \+ getFichier() \+ ")");  
+        System.out.println(indentation + "Dossier : " + nom + "(total : " + getFichier() + ")");  
         for (Component c : enfants) {  
-            c.afficher(indentation \+ "    ");  
+            c.afficher(indentation + "    ");  
         }  
     }  
 }
 
 public class Main {  
-    public static void main(String\[\] args) {
+    public static void main(String[] args) {
 
-        Leaf notes   \= new Leaf("Notes", 3);  
-        Leaf cours   \= new Leaf("Cours", 5);  
-        Leaf code    \= new Leaf("Code", 10);  
-        Leaf rapport \= new Leaf("Rapport", 2);  
-        Leaf images  \= new Leaf("Images", 12);  
-        Leaf musique \= new Leaf("Musique", 8);
+        Leaf notes   = new Leaf("Notes", 3);  
+        Leaf cours   = new Leaf("Cours", 5);  
+        Leaf code    = new Leaf("Code", 10);  
+        Leaf rapport = new Leaf("Rapport", 2);  
+        Leaf images  = new Leaf("Images", 12);  
+        Leaf musique = new Leaf("Musique", 8);
 
-        Composite projets \= new Composite("Projets");  
+        Composite projets = new Composite("Projets");  
         projets.ajouter(code);  
         projets.ajouter(rapport);  
-        Composite documents \= new Composite("Documents");  
+        Composite documents = new Composite("Documents");  
         documents.ajouter(cours);  
         documents.ajouter(projets);       // dossier dans un dossier  
-        Composite medias \= new Composite("Medias");  
+        Composite medias = new Composite("Medias");  
         medias.ajouter(images);  
         medias.ajouter(musique);
 
-        Composite racine \= new Composite("Racine");  
+        Composite racine = new Composite("Racine");  
         racine.ajouter(notes);  
         racine.ajouter(documents);  
         racine.ajouter(medias);
 
         racine.afficher("");  
-        System.out.println("Nombre total de fichiers : " \+ racine.getFichier());  
+        System.out.println("Nombre total de fichiers : " + racine.getFichier());  
     }  
 }
 ```
