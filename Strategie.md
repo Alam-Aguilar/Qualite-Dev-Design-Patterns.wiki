@@ -222,9 +222,10 @@ public class Main {
 
 ## 8. Sources
 
-1. [Titre de la source](https://exemple.com)
-2. [Documentation officielle](https://exemple.com)
-3. [Autre référence](https://exemple.com)
+1. [Strategy – Refactoring Guru](https://refactoring.guru/design-patterns/strategy)
+2. [Strategy Pattern – Wikipedia](https://en.wikipedia.org/wiki/Strategy_pattern)
+3. [Strategy Design Pattern – GeeksforGeeks](https://www.geeksforgeeks.org/system-design/strategy-pattern-set-1/)
+4. [Algorithmique avancée – Mickaël Martin-Nevot (PDF)](https://www.mickael-martin-nevot.com/univ-amu/iut/but-informatique/qualite-de-developpement/?:s45-cm4-1-algorithmique-avancee.pdf)
 
 
 [← Retour à l'accueil du Wiki](Home) | [Page suivante : Objet composant →](Objet-composant)
