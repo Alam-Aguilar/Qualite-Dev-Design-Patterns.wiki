@@ -18,104 +18,134 @@
 
 ---
 
-## 1. Définition
+## 1. Définition: 
 
-<!-- Insérer ici la définition du patron -->
-
-[Retour à la table des matières](#table-des-matières)
+Composite est un patron de conception structurel qui permet d’agencer les objets dans des arborescences afin de pouvoir traiter celles-ci comme des objets individuels.
 
 ## 2. Exposition du problème
 
-<!-- Présenter les problèmes auxquels répond ce patron -->
-
-### Exemple 1
-
-<!-- Présenter un premier exemple concret -->
-
-### Exemple 2
-
-<!-- Présenter éventuellement un deuxième exemple -->
-
-[Retour à la table des matières](#table-des-matières)
+Prenons les deux objets suivants : Produits et Boites. Une boîte peut contenir plusieurs produits ainsi qu’un certain nombre de boîtes plus petites. Ces petites boîtes peuvent également contenir quelques produits ou même d’autres boîtes encore plus petites, et ainsi de suite.
 
 ## 3. Solution
 
-<!-- Expliquer le principe de fonctionnement du patron -->
+Le principe de l’objet composite suggère que de par une interface commune içi Component qui a la méthode execute() pour : 
 
-[Retour à la table des matières](#table-des-matières)
+- La Leaf : execute seulement.  
+- Le Composite : utilise la récursivité pour parcourir les enfants et appelle execute a chaque enfant et reparcourt si c’est encore un Composite.
 
-## 4. Structure générique / UML
+Comme ça, pas besoin de savoir ce qu'il y a dans le Composite, le calcul de execute() se balade dans toute l’arborescence.
 
-### Diagramme de classes
+## 4. Structure Générique / UML
 
-![Diagramme de classes du patron Objet composant](images/objet-composiite-class-diagram.png)
 
-### Diagramme de séquence
+## 5. Où l’appliquer
 
-![Diagramme de séquence du patron Objet composant](images/objet-composite-sequence-diagram.png)
+Le modèle des objets composites est appliqué si : 
 
-### Rôle des différents éléments
+- On veut savoir le nombre de fichiers dans une arborescence (dossier/fichier) autres exemples possibles.  
+- Quand on veut déléguer tout le travail aux enfants  
+- Quand on gère de la même façon la Leaf et le Composite
 
-| Élément | Rôle |
-|---|---|
-| Client | <!-- À compléter --> |
-| <!-- Élément 1 --> | <!-- À compléter --> |
-| <!-- Élément 2 --> | <!-- À compléter --> |
-| <!-- Élément 3 --> | <!-- À compléter --> |
+## 6. Exemple précis d’implémentation en pseudo-code et/ou Java sur le modèle: Objet Composite
 
-### Relations UML
+public interface Component {  
+    int getFichier();  
+    void afficher(String indentation);  
+}
 
-<!-- Décrire les relations entre les classes -->
+public class Leaf implements Component {  
+    private String nom;  
+    private int nbfichier;
 
-[Retour à la table des matières](#table-des-matières)
+    public Leaf(String nom, int nbfichier) {  
+        this.nbfichier \= nbfichier;  
+        this.nom \= nom;  
+    }
 
-## 5. Où l'appliquer
+    @Override  
+    public int getFichier() {  
+        return nbfichier;  
+    }
 
-<!-- Présenter les situations dans lesquelles ce patron est pertinent -->
+    @Override  
+    public void afficher(String indentation) {  
+        System.out.println(indentation \+ nom \+ " : nombre de fichier : " \+ nbfichier);  
+    }  
+}
 
-[Retour à la table des matières](#table-des-matières)
+import java.util.ArrayList;  
+import java.util.List;
 
-## 6. Exemple précis d'implémentation
+public class Composite implements Component {  
+    private String nom;  
+    private List\<Component\> enfants \= new ArrayList\<\>();
 
-### 6.1 Pseudo-code
+    public void ajouter(Component c) { enfants.add(c); }  
+    public void retirer(Component c) { enfants.remove(c); }
 
-```text
-// Insérer le pseudo-code ici
-```
+     public Composite(String nom) {  
+        this.nom \= nom;  
+    }
 
-### 6.2 Implémentation en Java
+    @Override  
+    public int getFichier() {  
+        int nbfichier \= 0;  
+        for (Component c : enfants) {  
+            nbfichier \+= c.getFichier(); // fichier ou dossier (on ne sais pas lequel)  
+        }  
+        return nbfichier;  
+    }
 
-```java
-// Insérer le code Java ici
-```
+    @Override  
+    public void afficher(String indentation) {  
+        System.out.println(indentation \+ "Dossier : " \+ nom \+ "(total : " \+ getFichier() \+ ")");  
+        for (Component c : enfants) {  
+            c.afficher(indentation \+ "    ");  
+        }  
+    }  
+}
 
-### Résultat de l'exécution
+public class Main {  
+    public static void main(String\[\] args) {
 
-![Résultat de l'exécution](images/objet-composite-resultat.png)
+        Leaf notes   \= new Leaf("Notes", 3);  
+        Leaf cours   \= new Leaf("Cours", 5);  
+        Leaf code    \= new Leaf("Code", 10);  
+        Leaf rapport \= new Leaf("Rapport", 2);  
+        Leaf images  \= new Leaf("Images", 12);  
+        Leaf musique \= new Leaf("Musique", 8);
 
-[Retour à la table des matières](#table-des-matières)
+        Composite projets \= new Composite("Projets");  
+        projets.ajouter(code);  
+        projets.ajouter(rapport);  
+        Composite documents \= new Composite("Documents");  
+        documents.ajouter(cours);  
+        documents.ajouter(projets);       // dossier dans un dossier  
+        Composite medias \= new Composite("Medias");  
+        medias.ajouter(images);  
+        medias.ajouter(musique);
 
-## 7. Avantages et inconvénients
+        Composite racine \= new Composite("Racine");  
+        racine.ajouter(notes);  
+        racine.ajouter(documents);  
+        racine.ajouter(medias);
 
-### Avantages
+        racine.afficher("");  
+        System.out.println("Nombre total de fichiers : " \+ racine.getFichier());  
+    }  
+}
 
-- <!-- Avantage 1 -->
-- <!-- Avantage 2 -->
-- <!-- Avantage 3 -->
+## 7. Avantages et Inconvénients 
 
-### Inconvénients
-
-- <!-- Inconvénient 1 -->
-- <!-- Inconvénient 2 -->
-- <!-- Inconvénient 3 -->
-
-[Retour à la table des matières](#table-des-matières)
+| Avantages | Inconvénients |
+| ----- | ----- |
+|  Vous pouvez travailler dans des structures arborescentes complexes plus facilement en utilisant les avantages du polymorphisme et de la récursivité. *Principe ouvert/fermé*. Vous pouvez introduire de nouveaux types d’éléments dans l’application qui pourront directement être intégrés dans l’arborescence, sans avoir à réécrire l’existant.   |  Vous rencontrerez parfois des difficultés pour définir une interface commune à certaines classes dont les fonctionnalités sont trop différentes. Dans certains scénarios, vous devez créer une interface composant bien trop générique, rendant le fonctionnement difficile à comprendre.  |
 
 ## 8. Sources
 
-1. [Titre de la source](https://exemple.com)
-2. [Documentation officielle](https://exemple.com)
-3. [Autre référence](https://exemple.com)
+* https\://refactoring.guru/fr/design-patterns/composite
+
+
 
 ---
 
