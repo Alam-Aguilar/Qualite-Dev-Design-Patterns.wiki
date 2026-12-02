@@ -46,7 +46,7 @@ Le modèle des objets composites est appliqué si :
 - Quand on veut déléguer tout le travail aux enfants  
 - Quand on gère de la même façon la Leaf et le Composite
 
-## 6. Exemple précis d’implémentation en pseudo-code et/ou Java sur le modèle: Objet Composite
+## 6. Exemple précis d’implémentation en Java
 
 ```
 public interface Component {  
