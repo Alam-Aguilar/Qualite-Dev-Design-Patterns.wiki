@@ -37,6 +37,8 @@ Comme ça, pas besoin de savoir ce qu'il y a dans le Composite, le calcul de exe
 
 ## 4. Structure Générique / UML
 
+<img width="469" height="637" alt="image" src="https://github.com/user-attachments/assets/5c9fa633-27e9-4f58-8cf2-ac8885b9bfb9" />
+
 
 ## 5. Où l’appliquer
 
@@ -46,7 +48,7 @@ Le modèle des objets composites est appliqué si :
 - Quand on veut déléguer tout le travail aux enfants  
 - Quand on gère de la même façon la Leaf et le Composite
 
-## 6. Exemple précis d’implémentation en Java
+## 6. Exemple précis d'implémentation : Implémentation en Java
 
 ```
 public interface Component {  
@@ -145,7 +147,7 @@ public class Main {
 
 ## 8. Sources
 
-* https\://refactoring.guru/fr/design-patterns/composite
+1. [Refactoring Guru - Composite](https://refactoring.guru/fr/design-patterns/composite)
 
 
 
